@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from tkinter import messagebox
 
@@ -31,7 +32,7 @@ class VentanaLogin:
 
         contenedor.columnconfigure(1, weight=1)
 
-        # Variables
+        # Variables de los campos
         self.var_correo = tk.StringVar()
         self.var_contra = tk.StringVar()
 
@@ -98,7 +99,8 @@ class VentanaLogin:
         # Botón ingresar
         boton = tk.Button(
             contenedor,
-            text="Ingresar",
+            text="INICIAR SESIÓN",
+            font=("Arial", 11, "bold"),
             command=self.intentar_ingreso
         )
         boton.grid(
@@ -108,8 +110,20 @@ class VentanaLogin:
             pady=40
         )
 
+        # Permitir iniciar sesión presionando Enter
+        self.txt_correo.bind(
+            "<Return>",
+            lambda event: self.intentar_ingreso()
+        )
+
+        self.txt_contra.bind(
+            "<Return>",
+            lambda event: self.intentar_ingreso()
+        )
+
     def intentar_ingreso(self):
 
+        # Obtener los datos ingresados
         correo = self.var_correo.get().strip()
         contrasenia = self.var_contra.get()
 
@@ -121,7 +135,7 @@ class VentanaLogin:
             )
             return
 
-        # Validar correo
+        # Validar formato del correo
         if not self.logica.validar_formato_correo(correo):
             messagebox.showerror(
                 "Error",
@@ -129,7 +143,7 @@ class VentanaLogin:
             )
             return
 
-        # Validar contraseña
+        # Validar seguridad de la contraseña
         if not self.logica.validar_seguridad_contrasenia(contrasenia):
             messagebox.showerror(
                 "Error",
@@ -143,11 +157,19 @@ class VentanaLogin:
         # Verificar credenciales
         if self.logica.verificar_credenciales(usuario):
             messagebox.showinfo(
-                "Bienvenido",
-                "Inicio de sesión exitoso"
+                "¡Bienvenido!",
+                f"¡Bienvenido al sistema!\n\nUsuario: {correo}"
             )
+
         else:
             messagebox.showerror(
-                "Error",
-                "Credenciales incorrectas"
+                "Acceso denegado",
+                "El correo o la contraseña son incorrectos."
             )
+
+
+# Ejecutar el programa
+if __name__ == "__main__":
+    raiz = tk.Tk()
+    aplicacion = VentanaLogin(raiz)
+    raiz.mainloop()
